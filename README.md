@@ -38,7 +38,7 @@ graph TD
 | `osgi-api` | bundle | Public API: interfaces (`BundleTrackerManager`, `ConfigurationTrackerManager`, `ClassBasedCache`), utilities (`BundleUtil`, `PropertiesUtil`), service caching (`ServiceCache`, `ServiceCacheByProperty`), and data types (`ConfigurationInfo`) |
 | `osgi-impl` | bundle | OSGi DS components: `BundleTrackerManagerImpl` (synchronous bundle listener), `ConfigurationTrackerManagerImpl` (synchronous configuration listener), `OsgiUtil` |
 | `osgi-test` | bundle | `MockOsgi` — activates/deactivates components, binds/unbinds `@Reference` fields via reflection. `BeanUtil` — reflection helpers for test setup |
-| `features` | feature | Karaf feature descriptor pulling in `osgi-api`, `osgi-impl`, `guava-30`, and `scr` |
+| `features` | feature | Karaf feature descriptor pulling in `osgi-api`, `osgi-impl`, `guava-33`, and `scr` |
 | `kar` | kar | Packages the Karaf feature into a deployable KAR archive |
 | `reports` | pom | Aggregates JaCoCo code coverage across all modules |
 
