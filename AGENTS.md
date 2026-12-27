@@ -67,7 +67,7 @@ osgi-utils/
 
 | Module | Type | Purpose |
 |--------|------|---------|
-| `features/` | Karaf feature | Defines `osgi-utils` feature depending on `guava-30` and `scr` features, bundles `osgi-api` and `osgi-impl` |
+| `features/` | Karaf feature | Defines `osgi-utils` feature depending on `guava-33` and `scr` features, bundles `osgi-api` and `osgi-impl` |
 | `kar/` | Karaf KAR | Packages feature into a deployable KAR archive |
 | `reports/` | POM | Aggregates JaCoCo code coverage from all modules |
 
