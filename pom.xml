@@ -498,6 +498,7 @@
                             <Import-Package>
                                 javax.annotation;version="[1.0,2)",
                                 !lombok,
+                                com.google.common.*;version="[30.0,34)",
                                 *
                             </Import-Package>
                         </instructions>
