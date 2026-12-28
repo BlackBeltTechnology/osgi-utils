@@ -77,13 +77,13 @@ osgi-utils/
 - **OSGi Core 6.0** / **OSGi Compendium 6.0** — framework APIs, Configuration Admin, Declarative Services
 - **OSGi DS annotations 1.3** — `@Component`, `@Reference`, `@Activate`, `@Deactivate`
 - **Google Guava 30.0-jre** — `ImmutableList`, `ImmutableMap`, `Preconditions`, functional utilities
-- **Lombok 1.18.34** — `@Slf4j`, `@Getter`, `@Setter`, `@Synchronized`, `@SneakyThrows`
+- **Lombok 1.18.48** — `@Slf4j`, `@Getter`, `@Setter`, `@Synchronized`, `@SneakyThrows`
 - **SLF4J 1.7.25** / **Logback 1.5.12** — logging
 - **Apache Karaf 4.4.7** — runtime container, feature/KAR packaging
 
 ### Testing
 - **JUnit 4.13** — test framework
-- **Mockito 1.10.19** — mocking
+- **Mockito 5.25.0** — mocking
 - **Hamcrest 2.0.0.0** — test matchers
 - **PAX Exam 4.13.3** — OSGi integration testing with Apache Felix 6.0.3
 - **Javassist 3.19.0-GA** — bytecode manipulation for annotation scanning in `MockOsgi`
@@ -92,7 +92,7 @@ osgi-utils/
 ### Build & Quality
 - **Maven Bundle Plugin 5.1.8** — generates OSGi bundle manifests and JARs
 - **Maven Surefire 3.5.1** — test execution with `--add-opens` JVM flags for Java module access
-- **JaCoCo 0.8.12** — code coverage
+- **JaCoCo 0.8.16** — code coverage
 - **SonarQube** — code quality analysis (hosted at sonar.judo.technology)
 - **Flatten Maven Plugin 1.3.0** — resolves `${revision}` CI-friendly versioning
 - **Lombok Maven Plugin** — delombok for JavaDoc generation

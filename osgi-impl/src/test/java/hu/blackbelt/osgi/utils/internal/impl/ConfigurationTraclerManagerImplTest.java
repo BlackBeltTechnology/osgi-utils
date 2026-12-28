@@ -28,7 +28,7 @@ import org.junit.runner.RunWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.Mockito;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.MockitoJUnitRunner;
 import org.osgi.framework.BundleContext;
 import org.osgi.framework.InvalidSyntaxException;
 import org.osgi.framework.ServiceRegistration;
@@ -50,7 +50,7 @@ import static hu.blackbelt.osgi.utils.test.MockOsgi.activate;
 import static hu.blackbelt.osgi.utils.test.MockOsgi.deactivate;
 import static hu.blackbelt.osgi.utils.test.MockOsgi.setReferences;
 import static org.junit.Assert.assertEquals;
-import static org.mockito.Matchers.any;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -58,7 +58,7 @@ import static org.osgi.service.cm.ConfigurationEvent.CM_DELETED;
 import static org.osgi.service.cm.ConfigurationEvent.CM_LOCATION_CHANGED;
 import static org.osgi.service.cm.ConfigurationEvent.CM_UPDATED;
 
-@RunWith(MockitoJUnitRunner.class)
+@RunWith(MockitoJUnitRunner.Silent.class)
 public class ConfigurationTraclerManagerImplTest {
 
     private static final String PID1 = "pid1";
@@ -174,7 +174,7 @@ public class ConfigurationTraclerManagerImplTest {
         assertConfigurationInfo(UPDATE, PID1, FACTORY_PID1, configuration1PropertiesMock, capturedUpdates.get(0));
         assertConfigurationInfo(UPDATE, PID2, FACTORY_PID2, configuration2PropertiesMock, capturedUpdates.get(1));
 
-        verify(deleteCallbackMock, times(0)).accept(any(ConfigurationInfo.class));
+        verify(deleteCallbackMock, times(0)).accept(any());
 
         trackerManager.unregisterConfigurationCallback(this.getClass());
 
@@ -198,9 +198,9 @@ public class ConfigurationTraclerManagerImplTest {
         trackerManager.registerConfigurationCallback(this.getClass(), createCallbackMock, updateCallbackMock, deleteCallbackMock, null);
         trackerManager.unregisterConfigurationCallback(this.getClass());
 
-        verify(createCallbackMock, times(0)).accept(any(ConfigurationInfo.class));
-        verify(updateCallbackMock, times(0)).accept(any(ConfigurationInfo.class));
-        verify(deleteCallbackMock, times(0)).accept(any(ConfigurationInfo.class));
+        verify(createCallbackMock, times(0)).accept(any());
+        verify(updateCallbackMock, times(0)).accept(any());
+        verify(deleteCallbackMock, times(0)).accept(any());
 
         deactivate(trackerManager, bundleContextMock);
 
@@ -227,8 +227,8 @@ public class ConfigurationTraclerManagerImplTest {
         verify(createCallbackMock, times(1)).accept(configurationInfoArgumentCaptor.capture());
         assertConfigurationInfo(CREATE, PID1, FACTORY_PID1, configuration1PropertiesMock, configurationInfoArgumentCaptor.getValue());
 
-        verify(updateCallbackMock, times(0)).accept(any(ConfigurationInfo.class));
-        verify(deleteCallbackMock, times(0)).accept(any(ConfigurationInfo.class));
+        verify(updateCallbackMock, times(0)).accept(any());
+        verify(deleteCallbackMock, times(0)).accept(any());
 
         // UPDATE
         trackerManager.synchronousConfigurationListener.configurationEvent(event);
@@ -241,7 +241,7 @@ public class ConfigurationTraclerManagerImplTest {
         verify(updateCallbackMock, times(1)).accept(configurationInfoArgumentCaptor.capture());
         assertConfigurationInfo(UPDATE, PID1, FACTORY_PID1, configuration1PropertiesMock, configurationInfoArgumentCaptor.getValue());
 
-        verify(deleteCallbackMock, times(0)).accept(any(ConfigurationInfo.class));
+        verify(deleteCallbackMock, times(0)).accept(any());
 
 
         // UPDATE LOCATION
@@ -259,7 +259,7 @@ public class ConfigurationTraclerManagerImplTest {
         assertConfigurationInfo(UPDATE, PID1, FACTORY_PID1, configuration1PropertiesMock, capturedUpdates.get(0));
         assertConfigurationInfo(UPDATE_LOCATION, PID1, FACTORY_PID1, configuration1PropertiesMock, capturedUpdates.get(1));
 
-        verify(deleteCallbackMock, times(0)).accept(any(ConfigurationInfo.class));
+        verify(deleteCallbackMock, times(0)).accept(any());
 
         // DELETE
         when(event.getType()).thenReturn(CM_DELETED);
