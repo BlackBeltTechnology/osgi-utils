@@ -54,8 +54,8 @@ import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static hu.blackbelt.osgi.utils.test.BeanUtil.callMethod;
 import static hu.blackbelt.osgi.utils.test.BeanUtil.setField;
+import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
 @Getter
 @Setter
@@ -320,7 +320,7 @@ public final class MockOsgi {
                     }
                     if (convertedParam instanceof Dictionary && activatorParamClass == ComponentContext.class) {
                         ComponentContext context = mock(ComponentContext.class);
-                        when(context.getProperties()).thenReturn((Dictionary) convertedParam);
+                        lenient().when(context.getProperties()).thenReturn((Dictionary) convertedParam);
                         activator.invoke(object, context);
                     } else {
                         activator.invoke(object, convertedParam);
