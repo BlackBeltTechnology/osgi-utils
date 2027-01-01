@@ -5,5 +5,4 @@ Main sources of the OSGi test mock: reflection helpers and the `MockOsgi` lifecy
 | File | Purpose |
 | --- | --- |
 | `BeanUtil.java` | Reflection helpers returning Guava-style `Function`s: `callMethod(target, ...)` invokes a `Method`; `setField(target, value)` sets a `Field` with `setAccessible(true)` and restores the previous flag. Exceptions are rethrown by `@SneakyThrows`. Private constructor. |
-| `MockOsgi.java` | Final `@Getter @Setter` class with private constructor. Calls OSGi and Felix SCR `@Activate`/`@Deactivate` methods via `activate(object[, param])` and `deactivate(...)`, and injects references via `setReferences(object, instances...)`. Bug: `checkNotNull(name.isPresent(), …)` in the four `callBind*`/`callUnbind*` functions checks a boolean, so a missing name never fails. |
-</content>
+| `MockOsgi.java` | Final class with private constructor. Calls `@Activate`/`@Deactivate` methods (OSGi DS and Felix SCR) via `activate`/`deactivate`; injects via `setReferences`. Bug: `checkNotNull(name.isPresent(), …)` in `callBind*`/`callUnbind*` checks a boolean, so it never fires; an empty name throws at `name.get()` when the instance type matches. `callUnbind*` also read `bind()` for the method name. |
